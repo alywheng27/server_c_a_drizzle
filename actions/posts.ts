@@ -6,7 +6,9 @@ import { postInsertSchema } from "@/drizzle/schema";
 import { createPost, deletePost } from "@/lib/posts";
 
 export async function createPostAction(formData: FormData) {
-  console.log("[ACTION][CREATE_POST_ACTION] Server action started — reading form fields");
+  console.log(
+    "[ACTION][CREATE_POST_ACTION] Server action started — reading form fields",
+  );
   const title = formData.get("title") as string;
   const body = formData.get("body") as string;
 
