@@ -1,0 +1,78 @@
+{
+  "version": "2",
+  "dialect": "mssql",
+  "id": "e80d6495-67a1-4858-b36e-309b816e98f9",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "name": "posts",
+      "entityType": "tables",
+      "schema": "dbo"
+    },
+    {
+      "type": "int",
+      "notNull": true,
+      "generated": null,
+      "identity": {
+        "seed": 1,
+        "increment": 1
+      },
+      "name": "id",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "posts"
+    },
+    {
+      "type": "varchar(255)",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "name",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "posts"
+    },
+    {
+      "type": "varchar(255)",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "body",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "posts"
+    },
+    {
+      "type": "datetime",
+      "notNull": true,
+      "generated": null,
+      "identity": null,
+      "name": "created_at",
+      "schema": "dbo",
+      "entityType": "columns",
+      "table": "posts"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "id"
+      ],
+      "name": "posts_pkey",
+      "table": "posts",
+      "schema": "dbo",
+      "entityType": "pks"
+    },
+    {
+      "column": "created_at",
+      "nameExplicit": false,
+      "default": "(GETDATE())",
+      "name": "posts_created_at_default",
+      "entityType": "defaults",
+      "schema": "dbo",
+      "table": "posts"
+    }
+  ],
+  "renames": []
+}

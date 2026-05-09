@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --muted: #737373;
+  --muted-bg: #f5f5f5;
+  --border: #e5e5e5;
+  --card: #ffffff;
+  --ring: #0a0a0a;
+  --danger: #dc2626;
+  --danger-muted: #fef2f2;
 }
 
 @theme inline {
@@ -15,12 +22,116 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #fafafa;
+    --muted: #a3a3a3;
+    --muted-bg: #171717;
+    --border: #262626;
+    --card: #141414;
+    --ring: #fafafa;
+    --danger: #f87171;
+    --danger-muted: #450a0a;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-12;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+
+  .page-description {
+    @apply mt-1 text-sm text-[color:var(--muted)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors;
+    border-color: var(--border);
+    background: var(--card);
+    color: var(--foreground);
+  }
+
+  .btn-secondary:hover {
+    background: var(--muted-bg);
+  }
+
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .btn-ghost-danger {
+    @apply inline-flex items-center justify-center rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors;
+    color: var(--danger);
+  }
+
+  .btn-ghost-danger:hover {
+    background: var(--danger-muted);
+  }
+
+  .btn-ghost-danger:focus-visible {
+    outline: 2px solid var(--danger);
+    outline-offset: 2px;
+  }
+
+  .input-control {
+    @apply w-full rounded-lg px-3 py-2.5 text-sm transition-shadow;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+  }
+
+  .input-control::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  .input-control:focus {
+    outline: none;
+    border-color: var(--foreground);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 15%, transparent);
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm;
+    color: var(--danger);
+  }
+
+  .post-card {
+    @apply rounded-xl border p-5 transition-shadow;
+    border-color: var(--border);
+    background: var(--card);
+  }
+
+  .post-card:hover {
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 8%, transparent);
+  }
 }
